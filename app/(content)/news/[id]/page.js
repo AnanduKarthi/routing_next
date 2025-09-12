@@ -1,12 +1,12 @@
-import { DUMMY_NEWS } from "@/dummy-news";
+import { getNewsItem } from "@/lib/news";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-export default function NewsDetailPage({ params }) {
+export default async function NewsDetailPage({ params }) {
   const pageSlug = params.id;
 
-  const newsItem = DUMMY_NEWS.find((news) => news.slug === pageSlug);
+  const newsItem = await getNewsItem(pageSlug);
   if (!newsItem) notFound();
 
   return (
